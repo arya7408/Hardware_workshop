@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Competition Registration</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+color:white;
+text-align:center;
+}
+
+.page{
+display:none;
+padding:40px;
+}
+
+.active{
+display:block;
+}
+
+.container{
+background:white;
+color:black;
+width:380px;
+margin:auto;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1,h2{
+margin-bottom:20px;
+}
+
+input{
+width:90%;
+padding:12px;
+margin:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:8px;
+background:#667eea;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#4c5bd4;
+transform:scale(1.05);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+padding:40px;
+max-width:700px;
+margin:auto;
+}
+
+.card{
+background:white;
+color:black;
+border-radius:15px;
+padding:10px;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.08);
+}
+
+.card img{
+width:100%;
+height:140px;
+border-radius:10px;
+}
+
+.phaseBox{
+margin-top:20px;
+}
+
+.phaseBox button{
+margin:10px;
+}
+
+.counter{
+font-size:18px;
+margin-top:10px;
+color:#444;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page active">
+
+<div class="container">
+
+<h1>Welcome to Competition's Registration</h1>
+
+<p>Select Date (1 April - 10 April)</p>
+
+<input type="date" id="date">
+
+<br>
+
+<button onclick="checkDate()">Continue</button>
+
+<p id="msg"></p>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="page">
+
+<div class="container">
+
+<h2>Student Registration</h2>
+
+<input type="text" placeholder="Student Name">
+
+<input type="number" placeholder="Age">
+
+<input type="text" placeholder="School Name">
+
+<input type="text" placeholder="City">
+
+<button onclick="goCompetition()">Next</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="page">
+
+<div class="container">
+
+<h2>Select Competition</h2>
+
+<label><input type="checkbox" value="Chess"> Chess</label><br>
+
+<label><input type="checkbox" value="Race"> Race</label><br>
+
+<label><input type="checkbox" value="Cycling"> Cycling</label><br>
+
+<label><input type="checkbox" value="Table Tennis"> Table Tennis</label><br><br>
+
+<button onclick="registerCompetition()">Final Registration</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div id="page4" class="page">
+
+<h2>Competitions</h2>
+
+<div class="grid">
+
+<div class="card" onclick="openPhase('Chess')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Chess_board_opening_staunton.jpg">
+<h3>Chess</h3>
+<p class="counter" id="ChessCount"></p>
+</div>
+
+<div class="card" onclick="openPhase('Race')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/100m_Race.jpg">
+<h3>Race</h3>
+<p class="counter" id="RaceCount"></p>
+</div>
+
+<div class="card" onclick="openPhase('Cycling')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Cycling.jpg">
+<h3>Cycling</h3>
+<p class="counter" id="CyclingCount"></p>
+</div>
+
+<div class="card" onclick="openPhase('Table Tennis')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Table_tennis.jpg">
+<h3>Table Tennis</h3>
+<p class="counter" id="Table TennisCount"></p>
+</div>
+
+</div>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div id="page5" class="page">
+
+<div class="container">
+
+<h2 id="compTitle"></h2>
+
+<div class="phaseBox">
+
+<button onclick="phase1()">Phase 1</button>
+<button onclick="phase2()">Phase 2</button>
+<button onclick="phase3()">Phase 3</button>
+
+</div>
+
+<p id="phaseResult"></p>
+
+</div>
+
+</div>
+
+<script>
+
+let counters={
+Chess:10,
+Race:8,
+Cycling:6,
+"Table Tennis":5
+}
+
+let winners={
+Chess:"Aarav Shah",
+Race:"Rahul Patel",
+Cycling:"Dev Mehta",
+"Table Tennis":"Krish Patel"
+}
+
+function showPage(id){
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+
+document.getElementById(id).classList.add("active")
+
+}
+
+function checkDate(){
+
+let date=document.getElementById("date").value
+let d=new Date(date)
+let day=d.getDate()
+
+if(day>=1 && day<=10){
+
+showPage("page2")
+
+}
+
+else{
+
+document.getElementById("msg").innerHTML="Registration allowed only from 1 April to 10 April"
+
+}
+
+}
+
+function goCompetition(){
+
+showPage("page3")
+
+}
+
+function registerCompetition(){
+
+let boxes=document.querySelectorAll("input[type=checkbox]:checked")
+
+boxes.forEach(b=>{
+counters[b.value]++
+})
+
+alert("Registration Successful!")
+
+updateCounters()
+
+showPage("page4")
+
+}
+
+function updateCounters(){
+
+for(let c in counters){
+
+let el=document.getElementById(c+"Count")
+
+if(el)
+el.innerHTML="Students: "+counters[c]
+
+}
+
+}
+
+function openPhase(name){
+
+window.currentCompetition=name
+
+document.getElementById("compTitle").innerHTML=name+" Competition"
+
+showPage("page5")
+
+}
+
+function phase1(){
+
+document.getElementById("phaseResult").innerHTML=
+counters[currentCompetition]+" students participated."
+
+}
+
+function phase2(){
+
+let finalists=Math.floor(counters[currentCompetition]/3)
+
+document.getElementById("phaseResult").innerHTML=
+"Finalists: "+finalists
+
+}
+
+function phase3(){
+
+document.getElementById("phaseResult").innerHTML=
+"🏆 Winner: "+winners[currentCompetition]
+
+}
+
+updateCounters()
+
+</script>
+
+</body>
+</html>
